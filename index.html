@@ -1,0 +1,445 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow | Manage Your Tasks</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="top-header">
+
+        <div class="logo">
+            <h1>TaskFlow<span>.</span></h1>
+        </div>
+
+        <div class="header-message">
+            <p>Stay organised. Get things done.</p>
+        </div>
+
+        <div class="header-profile">
+            <div class="profile-avatar">B</div>
+            <span>My Workspace</span>
+        </div>
+
+    </header>
+
+
+    <!-- ================= MAIN LAYOUT ================= -->
+
+    <div class="dashboard-layout">
+
+
+        
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar">
+
+    <!-- Workspace navigation -->
+    <div class="sidebar-group">
+
+        <div class="sidebar-heading">
+            <h2>Workspace</h2>
+        </div>
+
+        <nav class="sidebar-navigation">
+
+            <a href="#" class="nav-link active" data-view="overview">
+                <i class="fa-solid fa-house"></i>
+                Overview
+            </a>
+
+            <a href="#tasksSection" class="nav-link" data-view="my-tasks">
+                <i class="fa-solid fa-list-check"></i>
+                My Tasks
+            </a>
+
+            <a href="#tasksSection" class="nav-link" data-view="all-tasks">
+                <i class="fa-solid fa-inbox"></i>
+                All Tasks
+            </a>
+
+        </nav>
+
+    </div>
+
+
+    <!-- Categories navigation -->
+    <div class="sidebar-group">
+
+        <div class="sidebar-heading">
+            <h2>Categories</h2>
+        </div>
+
+        <nav class="sidebar-navigation">
+
+            <a href="#tasksSection" class="nav-link" data-category="Work">
+                <i class="fa-solid fa-briefcase"></i>
+                Work
+            </a>
+
+            <a href="#tasksSection" class="nav-link" data-category="Personal">
+                <i class="fa-solid fa-house"></i>
+                Personal
+            </a>
+
+            <a href="#tasksSection" class="nav-link" data-category="Study">
+                <i class="fa-solid fa-book"></i>
+                Study
+            </a>
+
+        </nav>
+
+    </div>
+
+
+    <!-- Productivity section -->
+    <div class="sidebar-group">
+
+        <div class="sidebar-heading">
+            <h2>Productivity</h2>
+        </div>
+
+        <nav class="sidebar-navigation">
+
+            <a href="#tasksSection" class="nav-link" data-task-filter="pending">
+                <i class="fa-solid fa-clock"></i>
+                Pending Tasks
+            </a>
+
+            <a href="#tasksSection" class="nav-link" data-task-filter="completed">
+                <i class="fa-solid fa-circle-check"></i>
+                Completed Tasks
+            </a>
+
+        </nav>
+
+    </div>
+
+</aside>
+
+
+
+        <!-- ================= MAIN CONTENT ================= -->
+
+        <main class="main-content">
+
+            <!-- Page heading -->
+            <section class="welcome-section">
+
+                <div>
+                    <h2>Dashboard Overview</h2>
+                    <p>Here's what's happening with your tasks today.</p>
+                </div>
+
+                <button class="add-task-button" id="addTaskButton">
+                    <i class="fa-solid fa-plus"></i>
+                    Add New Task
+                </button>
+
+            </section>
+
+
+
+<!-- ================= TASK STATUS OVERVIEW ================= -->
+
+<section class="statistics-grid">
+
+    <!-- To Do -->
+    <div class="stat-card todo-card">
+
+        <div class="stat-icon">
+            <i class="fa-solid fa-clipboard-list"></i>
+        </div>
+
+        <h3>To Do</h3>
+        <p id="todoTasks">0</p>
+        <span>Tasks awaiting action</span>
+
+    </div>
+
+
+    <!-- In Progress -->
+    <div class="stat-card progress-card">
+
+        <div class="stat-icon">
+            <i class="fa-solid fa-clock"></i>
+        </div>
+
+        <h3>In Progress</h3>
+        <p id="inProgressTasks">0</p>
+        <span>Currently being worked on</span>
+
+    </div>
+
+
+    <!-- Completed -->
+    <div class="stat-card completed-card">
+
+        <div class="stat-icon">
+            <i class="fa-solid fa-circle-check"></i>
+        </div>
+
+        <h3>Completed</h3>
+        <p id="completedTasks">0</p>
+        <span>Successfully finished</span>
+
+    </div>
+
+
+    <!-- Overdue -->
+    <div class="stat-card overdue-card">
+
+        <div class="stat-icon">
+            <i class="fa-solid fa-calendar-xmark"></i>
+        </div>
+
+        <h3>Overdue</h3>
+        <p id="overdueTasks">0</p>
+        <span>Past their due dates</span>
+
+    </div>
+
+</section>
+
+
+
+
+<!-- ================= MY TASKS SECTION ================= -->
+
+<section class="tasks-section" id="tasksSection">
+
+    <!-- Section heading -->
+    <div class="section-heading">
+
+        <div>
+            <h2>My Tasks</h2>
+            <p>Manage and track all your activities</p>
+        </div>
+
+    </div>
+
+
+    <!-- Task toolbar -->
+    <div class="task-toolbar">
+
+        <!-- Search tasks -->
+        <div class="task-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="taskSearchInput"
+                placeholder="Search tasks..."
+            >
+        </div>
+
+
+        <!-- Category filter -->
+        <select id="categoryFilter">
+            <option value="all">All Categories</option>
+            <option value="Work">Work</option>
+            <option value="Personal">Personal</option>
+            <option value="Study">Study</option>
+        </select>
+
+
+        <!-- Status filter -->
+        <select id="statusFilter">
+            <option value="all">All Statuses</option>
+            <option value="todo">To Do</option>
+            <option value="in-progress">In Progress</option>
+            <option value="completed">Completed</option>
+        </select>
+
+    </div>
+
+
+    <!-- Task filters -->
+    <div class="task-filters">
+
+        <button class="filter-button active" data-filter="all">
+            All Tasks
+        </button>
+
+        <button class="filter-button" data-filter="pending">
+            To Do
+        </button>
+
+        <button class="filter-button" data-filter="completed">
+            Completed
+        </button>
+
+    </div>
+
+
+    <!-- Task table -->
+    <div class="task-table-container">
+
+        <table class="task-table">
+
+            <thead>
+                <tr>
+                    <th>Task</th>
+                    <th>Category</th>
+                    <th>Due Date</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="taskList">
+
+                <!-- Tasks will be generated using JavaScript -->
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- Task count -->
+    <div class="task-table-footer">
+        <p id="taskCount">Showing 0 tasks</p>
+    </div>
+
+</section>
+
+
+
+            <!-- Categories section -->
+            <section class="categories-section" id="categoriesSection">
+
+                <h2>Task Categories</h2>
+
+                <div class="category-list">
+
+                    <div class="category-item">
+                        <i class="fa-solid fa-briefcase"></i>
+                        <span>Work</span>
+                    </div>
+
+                    <div class="category-item">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Personal</span>
+                    </div>
+
+                    <div class="category-item">
+                        <i class="fa-solid fa-book"></i>
+                        <span>Study</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+<!-- ================= ADD TASK MODAL ================= -->
+
+<div class="task-modal" id="taskModal">
+
+    <div class="task-modal-content">
+
+        <h2>Add New Task</h2>
+        <p>Enter the details of your task below.</p>
+
+        <form id="taskForm">
+
+            <!-- Task title -->
+            <label for="taskTitle">Task Title</label>
+            <input
+                type="text"
+                id="taskTitle"
+                placeholder="Enter task title"
+                required
+            >
+
+            <!-- Task description -->
+            <label for="taskDescription">Description</label>
+            <textarea
+                id="taskDescription"
+                placeholder="Describe your task"
+            ></textarea>
+
+            <!-- Task category -->
+            <label for="taskCategory">Category</label>
+            <select id="taskCategory" required>
+                <option value="">Select a category</option>
+                <option value="Work">Work</option>
+                <option value="Personal">Personal</option>
+                <option value="Study">Study</option>
+            </select>
+
+            <!-- Task status -->
+            <label for="taskStatus">Status</label>
+                <select id="taskStatus" required>
+                <option value="todo">To Do</option>
+                <option value="in-progress">In Progress</option>
+                <option value="completed">Completed</option>
+            </select>
+
+            <!-- Task priority -->
+            <label for="taskPriority">Priority</label>
+                <select id="taskPriority" required>
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+            </select>
+
+            <!-- Due date -->
+            <label for="taskDueDate">Due Date</label>
+            <input type="date" id="taskDueDate">
+
+            <!-- Form buttons -->
+            <div class="task-form-buttons">
+
+                <button type="button" id="cancelTaskButton">
+                    Cancel
+                </button>
+
+                <button type="submit">
+                    Save Task
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
