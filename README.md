@@ -1,4 +1,6 @@
 # TaskFlow ✅
+![TaskFlow Dashboard Preview](screenshots/taskflow-preview.png)
+
 
 ### A Simple and Interactive Task Management Dashboard
 
